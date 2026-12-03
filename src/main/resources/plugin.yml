@@ -1,0 +1,17 @@
+name: Engineering404
+main: dev.e404.engineering.EngineeringPlugin
+version: ${project.version}
+api-version: '26.1'
+description: 404 Engineering - construction table, production and vehicles
+softdepend: [floodgate, Geyser-Spigot]
+commands:
+  eng:
+    description: 404 Engineering
+    usage: /eng <give|reload|menu|trust|untrust|mode>
+    aliases: [engineering]
+permissions:
+  eng404.admin:
+    default: op
+    description: give items, reload, break any workbench, manage any vehicle
+  eng404.use:
+    default: true

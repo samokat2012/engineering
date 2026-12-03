@@ -1,0 +1,18 @@
+# 404 Engineering 1.0
+workbench:
+  base-block: BARRIER          # physical block under the model. Collision only; the model is an entity.
+  carrier: ARMOR_STAND         # ARMOR_STAND (Java + Bedrock via Geyser attachables) | ITEM_DISPLAY (Java only, nicer)
+  recipe-enabled: true
+  cancel-refund-percent: 100   # % of materials returned on cancel
+  max-per-player: 0            # 0 = unlimited
+
+bedrock:
+  look-pitch-climb: true       # Bedrock fallback: look up/down = climb/descend when no jump/sneak input arrives
+  pitch-deadzone: 12
+
+vehicles:
+  allow-air-exit: false        # false = pilot cannot leave a flying plane (only after landing)
+
+# Fuel -> seconds of engine work per ONE item. New fuels can be added here and referenced from vehicles.yml
+fuels:
+  COAL: 8

@@ -1,0 +1,29 @@
+# Add new categories / blueprints here. result.kind selects a ResultProvider registered in code
+# (built in: "vehicle" -> result.id is a vehicle id from vehicles.yml).
+categories:
+  aviation:
+    name: "&bАвиация"
+    icon: PAPER
+    description: ["&7Самолёты и воздушный транспорт"]
+
+blueprints:
+  plane_two_seat:
+    category: aviation
+    name: "&eДвухместный самолёт"
+    icon: PAPER
+    description:
+      - "&7Компактный самолёт: пилот и пассажир."
+      - "&7Топливо: уголь."
+    result: { kind: vehicle, id: plane_two_seat }
+    time-seconds: 300
+    materials:
+      IRON_INGOT: 32      # каркас и шасси
+      COPPER_INGOT: 12    # проводка
+      PAPER: 16           # обтяжка крыльев
+      STRING: 8
+      OAK_PLANKS: 6       # пропеллер
+      GLASS_PANE: 6       # фонарь кабины
+      PISTON: 2           # двигатель
+      FURNACE: 1          # топка
+      BARREL: 1           # топливный бак
+      REDSTONE: 8

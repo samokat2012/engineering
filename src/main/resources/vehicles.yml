@@ -1,0 +1,41 @@
+# Vehicle definitions. controller = id registered in code (built in: airplane).
+# Offsets are [right, up, back] in BLOCKS in model space (model front = -z = "forward").
+vehicles:
+  plane_two_seat:
+    name: "&eДвухместный самолёт"
+    controller: airplane
+    item-model: "eng404:plane_two_seat"     # model of the inventory item
+    model-yaw-offset: 0                     # set 180 if the model flies backwards
+    hitbox: { width: 2.6, height: 1.8 }     # click target
+    collision: { half-width: 0.75, height: 1.5 }
+    parts:
+      - { model: "eng404:plane_two_seat", offset: [0, 0, 0], center-lift: 1.75, pivot-y: 0.9 }
+      - { model: "eng404:plane_propeller", offset: [0, 0.875, -1.6875], center-lift: 0.25, pivot-y: 0.0, spin: true }
+    seats:                                   # y includes ~-0.35 so the sitting player's hips match the seat
+      - { role: PILOT, offset: [0, 0.87, -0.156] }
+      - { role: PASSENGER, offset: [0, 0.87, 0.5] }
+    fuel:
+      capacity-seconds: 1024                 # 128 coal * 8 s
+      accepted: [COAL]
+    physics:
+      max-speed: 0.75          # blocks/tick (15 b/s)
+      accel: 0.012
+      brake: 0.03
+      drag: 0.004
+      glide-drag: 0.003
+      reverse-max: 0.08
+      takeoff-speed: 0.35
+      stall-speed: 0.22
+      turn-rate: 3.2           # degrees per tick
+      pitch-max: 38
+      pitch-rate: 1.6
+      glide-pitch: 9           # nose-down angle when the engine is off
+      glide-sink: 0.035
+      max-roll: 28
+      crash-speed: 0.45
+    effects:
+      smoke-offset: [0, 0.9, -1.9]
+      wing-offsets: [[-2.2, 0.7, 0.3], [2.2, 0.7, 0.3]]
+      sound-start: "block.beacon.activate"
+      sound-stop: "block.beacon.deactivate"
+      sound-loop: "entity.bee.loop_aggressive"
